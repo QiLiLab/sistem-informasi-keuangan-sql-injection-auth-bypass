@@ -6,6 +6,7 @@
 **厂商：**Setiawan007  
 **产品：**Sistem Informasi Keuangan  
 **漏洞类型：**登录接口 SQL 注入（CWE-89）  
+**状态：**0Day<br>
 **受影响源码：**默认分支至提交 [`6a4a62bb36d09bcdf044af5aa2fd1b367592a761`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/commit/6a4a62bb36d09bcdf044af5aa2fd1b367592a761)  
 **修复版本：**原报告未发现
 

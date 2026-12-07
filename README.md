@@ -6,6 +6,7 @@
 **Vendor:** Setiawan007  
 **Product:** Sistem Informasi Keuangan  
 **Weakness:** SQL injection in the login handler (CWE-89)  
+**Status:** 0Day<br>
 **Affected source snapshot:** `main` through commit [`6a4a62bb36d09bcdf044af5aa2fd1b367592a761`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/commit/6a4a62bb36d09bcdf044af5aa2fd1b367592a761)  
 **Fixed release:** None identified in the source report
 
