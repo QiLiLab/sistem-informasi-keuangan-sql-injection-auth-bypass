@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.zip
+*.docx
+*.json
+*.log
+targets.txt
+results*
+screenshots-original/
+
