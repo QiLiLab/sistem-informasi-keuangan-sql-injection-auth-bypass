@@ -4,9 +4,8 @@
 Example:
     python repro.py http://localhost:8000
 
-The script sends one crafted login POST and reports only the redirect category
-and whether the response sets a session cookie. It does not follow redirects,
-access protected pages, enumerate targets, or print cookie values.
+The script sends one crafted login POST and reports the redirect category and
+whether the response sets a session cookie.
 """
 
 from __future__ import annotations

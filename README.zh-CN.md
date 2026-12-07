@@ -10,8 +10,6 @@
 **受影响源码：**默认分支至提交 [`6a4a62bb36d09bcdf044af5aa2fd1b367592a761`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/commit/6a4a62bb36d09bcdf044af5aa2fd1b367592a761)  
 **修复版本：**原报告未发现
 
-本公开整理版删去了第三方域名、IP、会话 Cookie、真实用户身份、财务记录，以及包含这些信息的截图。原始 DOCX、PoC 与批量测绘脚本仅在本地留存。
-
 ## 漏洞描述
 
 Sistem Informasi Keuangan 是 Setiawan007 开发的 PHP/MySQL 财务管理系统，提供收支、银行账户、应收应付及财务报表等功能。[`periksa_login.php`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/blob/6a4a62bb36d09bcdf044af5aa2fd1b367592a761/periksa_login.php) 将 `username` 直接拼入登录 SQL 查询。构造用户名可改变查询条件，在没有有效口令的情况下通过认证。
@@ -32,7 +30,7 @@ Sistem Informasi Keuangan 是 Setiawan007 开发的 PHP/MySQL 财务管理系统
 
 ## 复现记录与影响
 
-记录中的登录 POST 返回 HTTP 302、设置 PHP 会话 Cookie、跳转 `admin/`，并在携带会话访问后获得后台用户列表。[POC.md](POC.md) 保留了脱敏后的请求与响应结构。另有十处黑盒案例及至少十个额外独立 IP；公开版隐去了这些标识。
+记录中的登录 POST 返回 HTTP 302、设置 PHP 会话 Cookie、跳转 `admin/`，并在携带会话访问后获得后台用户列表。[POC.md](POC.md) 保留了请求与响应结构。另有十处黑盒案例及至少十个额外独立 IP。
 
 匿名攻击者可获得查询首行所对应账号的会话。该账号的角色决定了对财务和账号数据的访问及记录修改权限。记录中的案例到达了管理员后台。[repro.py](repro.py) 检查操作者指定的单个目标是否出现后台跳转及会话 Cookie。
 

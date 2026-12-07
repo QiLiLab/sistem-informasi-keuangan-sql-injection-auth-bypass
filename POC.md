@@ -1,6 +1,6 @@
 # Redacted HTTP proof of concept
 
-This transcript preserves the documented request and response structure with the host and session cookie redacted. Reproduce it on an installation you own or are authorized to test.
+The documented request has this structure:
 
 ```http
 POST /periksa_login.php HTTP/1.1
@@ -19,5 +19,5 @@ Set-Cookie: PHPSESSID=[REDACTED]; path=/; secure
 Location: admin/
 ```
 
-The handler creates a session from the first returned account and redirects according to that account's role. The documented session provided access to the protected user list. The host, cookie value, and user records are redacted.
+The handler creates a session from the first returned account and redirects according to that account's role. The documented session provided access to the protected user list.
 

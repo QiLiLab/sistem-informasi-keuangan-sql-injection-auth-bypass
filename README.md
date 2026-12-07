@@ -10,8 +10,6 @@
 **Affected source snapshot:** `main` through commit [`6a4a62bb36d09bcdf044af5aa2fd1b367592a761`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/commit/6a4a62bb36d09bcdf044af5aa2fd1b367592a761)  
 **Fixed release:** None identified in the source report
 
-This publication copy omits third-party hostnames and IP addresses, session cookies, real user identities, financial records, and screenshots containing those details. The original DOCX, raw PoC, and bulk-scanning script are retained locally and are not part of this repository.
-
 ## Summary
 
 Sistem Informasi Keuangan is an open-source PHP/MySQL application for recording income, expenses, bank accounts, receivables, payables, and financial reports. Its [`periksa_login.php`](https://github.com/Setiawan007/Sistem-Informasi-Keuangan/blob/6a4a62bb36d09bcdf044af5aa2fd1b367592a761/periksa_login.php) login handler inserts the submitted `username` directly into a SQL string. A crafted username can change the query predicate and bypass the password check without valid credentials.
@@ -40,7 +38,7 @@ The source repository's [`koneksi.php`](https://github.com/Setiawan007/Sistem-In
 
 ## Evidence and impact
 
-The documented POST to the login endpoint returned HTTP 302, set a PHP session cookie, and redirected to `admin/`. A follow-up request using that session reached the protected panel and returned user-list content. The redacted [PoC](POC.md) retains the request and response structure. The report also records ten black-box cases and at least ten additional distinct IPs found through asset search; their identifiers are withheld from this public copy.
+The documented POST to the login endpoint returned HTTP 302, set a PHP session cookie, and redirected to `admin/`. A follow-up request using that session reached the protected panel and returned user-list content. The [PoC](POC.md) retains the request and response structure. The report also records ten black-box cases and at least ten additional distinct IPs found through asset search.
 
 An unauthenticated attacker can obtain a session for the account returned first by the altered query. That account's role determines access to protected financial and account data and the ability to change records. The documented case reached the administrator panel. The [verification script](repro.py) tests a single operator-supplied base URL.
 
